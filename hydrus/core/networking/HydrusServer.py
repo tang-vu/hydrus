@@ -13,12 +13,19 @@ LOCAL_DOMAIN = HydrusServerResources.HydrusDomain( True )
 REMOTE_DOMAIN = HydrusServerResources.HydrusDomain( False )
 
 class FatHTTPChannel( HTTPChannel ):
+    """
+    A custom HTTP channel that allows larger request headers and body lengths.
+    """
     
     MAX_LENGTH = 2 * 1048576
     totalHeadersSize = 2 * 1048576 # :^)
     
 
 class HydrusService( Site ):
+    """
+    The base Twisted Site class for Hydrus network services.
+    Handles routing, request logging, and server version headers.
+    """
     
     def __init__( self, service ):
         
@@ -54,6 +61,12 @@ class HydrusService( Site ):
         
     
     def _InitRoot( self ):
+        """
+        Initialize and return the root Resource for this service.
+        
+        Returns:
+            Resource: The root resource with basic endpoints like favicon and robots.txt.
+        """
         
         root = Resource()
         
@@ -65,11 +78,26 @@ class HydrusService( Site ):
         
     
     def _ProtocolFactory( self ):
+        """
+        Create and return the protocol instance for handling HTTP requests.
+        
+        Returns:
+            _GenericHTTPChannelProtocol: The protocol wrapping FatHTTPChannel.
+        """
         
         return _GenericHTTPChannelProtocol( FatHTTPChannel() )
         
     
     def getResourceFor( self, request: Request ):
+        """
+        Get the appropriate resource for a given request and set server headers.
+        
+        Args:
+            request (Request): The incoming HTTP request.
+            
+        Returns:
+            Resource: The resource that will handle the request.
+        """
         
         request.setHeader( 'Server', self._server_version_string )
         request.setHeader( 'Hydrus-Server', self._server_version_string )
