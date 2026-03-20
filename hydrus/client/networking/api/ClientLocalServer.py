@@ -20,6 +20,10 @@ from hydrus.client.networking.api import ClientLocalServerResourcesManageService
 from hydrus.client.networking.api import ClientLocalServerResourcesManageFavouriteTags
 
 class HydrusClientService( HydrusServer.HydrusService ):
+    """
+    Base class for client-side local services.
+    Configures the domain context based on whether non-local connections are allowed.
+    """
     
     def __init__( self, service, allow_non_local_connections ):
         
@@ -37,8 +41,18 @@ class HydrusClientService( HydrusServer.HydrusService ):
     
 
 class HydrusServiceClientAPI( HydrusClientService ):
+    """
+    The Client API service that handles external programmatic requests.
+    Provides endpoints for managing files, tags, URLs, and other client data.
+    """
     
     def _InitRoot( self ):
+        """
+        Initialize and return the root Resource with all Client API endpoints.
+        
+        Returns:
+            Resource: The root resource populated with API routes.
+        """
         
         root = HydrusClientService._InitRoot( self )
         
